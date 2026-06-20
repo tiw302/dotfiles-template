@@ -48,11 +48,24 @@ When you run `./setup.sh` on `my-laptop`, the script will automatically create s
    git clone https://github.com/your-username/your-repo-name.git ~/.dotfiles
    cd ~/.dotfiles
    ```
-3. **Add your config files**:
+3. **Add your config files (Migration)**:
+   Instead of copying, you should **move** your existing configuration files into this repository so they can be tracked by Git, and then let `setup.sh` symlink them back.
+   
    - Put files you want on *all* machines inside the `common/` directory.
    - Create a new directory named exactly after your machine's hostname (e.g., `my-laptop/`) for device-specific files.
+
+   **Example: Moving your Neovim config to the 'common' directory**
+   ```bash
+   # 1. Create the destination folder in the repository
+   mkdir -p ~/.dotfiles/common/.config
+   
+   # 2. Move your actual config folder into the repository
+   mv ~/.config/nvim ~/.dotfiles/common/.config/
+   ```
+
 4. **Run the setup script**:
    ```bash
+   cd ~/.dotfiles
    ./setup.sh
    ```
 
