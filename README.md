@@ -64,13 +64,18 @@ Running `./setup.sh` will detect your hostname, safely merge directories, and cr
 
 **Example Output:**
 ```text
-[-] detected hostname: my-laptop
+[-] git is already installed.
+[-] detected hostname: tiw-CachyOS
 [*] linking common configurations...
-    /home/user/.bashrc -> /home/user/.dotfiles/common/.bashrc
-    /home/user/.config/nvim -> /home/user/.dotfiles/common/.config/nvim
-[*] linking configurations for my-laptop...
-    /home/user/.config/i3 -> /home/user/.dotfiles/my-laptop/.config/i3
-    /home/user/.gitconfig -> /home/user/.dotfiles/my-laptop/.gitconfig
+    /home/tiw/.gitkeep -> /home/tiw/Public/dotfiles-template/common/.gitkeep
+    /home/tiw/test-mock-config.txt -> /home/tiw/Public/dotfiles-template/common/test-mock-config.txt
+[-] no host-specific configurations found for 'tiw-CachyOS' (hostname: 'tiw-CachyOS').
+[?] would you like to link configuration from another host? (leave empty to skip)
+available configurations:
+  - example_host
+enter host name: example_host
+[*] linking configurations for example_host...
+    /home/tiw/.gitkeep -> /home/tiw/Public/dotfiles-template/example_host/.gitkeep
 [✓] setup completed!
 ```
 
@@ -87,11 +92,14 @@ When you modify a file in your `$HOME` that is symlinked to this repository, run
 **Example Output:**
 ```text
 [*] changes detected:
- M common/.config/nvim/init.lua
+?? common/test-mock-config.txt
 Are you sure you want to add these changes and sync? [y/N]: y
 [*] adding files...
-[*] committing: update neovim keymaps (from my-laptop)
-[✓] sync done. (my-laptop) /|\ ^._.^ /|\
+[*] committing: test: add mock config (from tiw-CachyOS)
+[master 4728a55] test: add mock config (from tiw-CachyOS)
+ 1 file changed, 1 insertion(+)
+ create mode 100644 common/test-mock-config.txt
+[✓] sync done. (tiw-CachyOS) /|\ ^._.^ /|\
 ```
 *If no commit message is provided, it defaults to `"update from <hostname> - <timestamp>"`.*
 
@@ -99,6 +107,20 @@ Are you sure you want to add these changes and sync? [y/N]: y
 If you want to remove the symlinks created by `setup.sh` safely (it will only remove links pointing to this repository):
 ```bash
 ./clean.sh
+```
+
+**Example Output:**
+```text
+[-] detected hostname: tiw-CachyOS
+[*] unlinking common configurations...
+    unlinked: /home/tiw/test-mock-config.txt -> /home/tiw/Public/dotfiles-template/common/test-mock-config.txt
+[?] would you like to unlink configurations of any other host? (leave empty to skip)
+available configurations:
+  - example_host
+enter host name: example_host
+[*] unlinking configurations for example_host...
+    unlinked: /home/tiw/.gitkeep -> /home/tiw/Public/dotfiles-template/example_host/.gitkeep
+[✓] cleanup completed!
 ```
 
 ---
