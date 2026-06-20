@@ -32,6 +32,7 @@ Here is an example of how you might structure your files in this repository:
 │
 ├── setup.sh                 # Creates symlinks from this repo to $HOME
 ├── sync.sh                  # Commits and pushes changes to GitHub
+├── update.sh                # Pulls latest changes and re-runs setup
 └── clean.sh                 # Removes symlinks created by setup.sh
 ```
 
@@ -103,7 +104,30 @@ Are you sure you want to add these changes and sync? [y/N]: y
 ```
 *If no commit message is provided, it defaults to `"update from <hostname> - <timestamp>"`.*
 
-### 3. Cleanup (`clean.sh`)
+### 3. Update (`update.sh`)
+When you switch to another machine and want to pull the latest changes from GitHub, run `update.sh`. It will safely pull the latest commits and automatically re-run `setup.sh` to link any new files.
+
+**Example Usage:**
+```bash
+./update.sh
+```
+
+**Example Output:**
+```text
+[-] detected hostname: tiw-CachyOS
+[*] pulling latest changes from remote repository...
+[✓] successfully pulled latest changes.
+[*] re-running setup to link any new configurations...
+[-] git is already installed.
+[-] detected hostname: tiw-CachyOS
+[*] linking common configurations...
+    /home/tiw/.gitkeep -> /home/tiw/Public/dotfiles-template/common/.gitkeep
+[-] no host-specific configurations found for 'tiw-CachyOS' (hostname: 'tiw-CachyOS').
+[✓] setup completed!
+[✓] update completed! dotfiles are up-to-date. /|\ ^._.^ /|\
+```
+
+### 4. Cleanup (`clean.sh`)
 If you want to remove the symlinks created by `setup.sh` safely (it will only remove links pointing to this repository):
 ```bash
 ./clean.sh
