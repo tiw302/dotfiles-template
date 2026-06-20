@@ -119,3 +119,9 @@ host_dir="$hostname_str"
 #   host_dir="work-mac"
 # fi
 ```
+
+---
+
+## License
+
+This project is licensed under the [MIT License](LICENSE) - see the [LICENSE](LICENSE) file for details.
