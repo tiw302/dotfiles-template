@@ -2,7 +2,7 @@
 
 A simple, bash-based dotfiles manager for keeping your configuration files synchronized across multiple machines. It uses symlinks and a modular directory structure to make managing dotfiles effortless.
 
-## ✨ Features
+## Features
 
 - **Modular Structure**: Keep shared settings in `common/` and device-specific overrides in `hostname/` directories.
 - **Smart Symlinking**: Safely merges `.config`, `.local`, and `bin` directories instead of replacing them entirely, preventing accidental deletion of non-tracked files.
@@ -12,34 +12,34 @@ A simple, bash-based dotfiles manager for keeping your configuration files synch
 
 ---
 
-## 📁 Directory Structure & Example
+## Directory Structure & Example
 
 Here is an example of how you might structure your files in this repository:
 
 ```text
 .
-├── common/                  # 🌐 Shared across all machines
+├── common/                  # Shared across all machines
 │   ├── .config/
 │   │   └── nvim/            # Neovim config (shared)
 │   │       └── init.lua
 │   └── .bashrc              # Shared bashrc aliases
 │
-├── my-laptop/               # 💻 Specific to a machine named "my-laptop"
+├── my-laptop/               # Specific to a machine named "my-laptop"
 │   ├── .config/
 │   │   └── i3/              # i3 window manager config (laptop only)
 │   │       └── config
 │   └── .gitconfig           # Git config for work/personal
 │
-├── setup.sh                 # 🚀 Creates symlinks from this repo to $HOME
-├── sync.sh                  # ☁️ Commits and pushes changes to GitHub
-└── clean.sh                 # 🧹 Removes symlinks created by setup.sh
+├── setup.sh                 # Creates symlinks from this repo to $HOME
+├── sync.sh                  # Commits and pushes changes to GitHub
+└── clean.sh                 # Removes symlinks created by setup.sh
 ```
 
 When you run `./setup.sh` on `my-laptop`, the script will automatically create symlinks so that your `$HOME/.config/nvim` points to `common/.config/nvim` and your `$HOME/.config/i3` points to `my-laptop/.config/i3`.
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 1. **Use this template**: Click the **"Use this template"** button on GitHub to create your own repository.
 2. **Clone your repository** to your local machine:
@@ -57,7 +57,7 @@ When you run `./setup.sh` on `my-laptop`, the script will automatically create s
 
 ---
 
-## 🛠️ Usage Examples
+## Usage Examples
 
 ### 1. Installation (`setup.sh`)
 Running `./setup.sh` will detect your hostname, safely merge directories, and create symlinks.
@@ -103,7 +103,7 @@ If you want to remove the symlinks created by `setup.sh` safely (it will only re
 
 ---
 
-## ⚙️ Custom Hostname Mapping
+## Custom Hostname Mapping
 
 Sometimes your machine's `$HOSTNAME` might not be ideal for a folder name (e.g., `DESKTOP-98XYZ`). You can add custom mappings inside `setup.sh` and `clean.sh`.
 
