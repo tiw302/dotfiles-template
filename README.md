@@ -2,6 +2,8 @@
 
 A simple, bash-based dotfiles manager for keeping your configuration files synchronized across multiple machines. It uses symlinks and a modular directory structure to make managing dotfiles effortless.
 
+> 💡 **Personal Note:** I personally use these exact scripts to sync my own dotfiles across all my devices, and they work incredibly well! Feel free to fork this template and use it as a solid foundation for your own setup.
+
 ## Features
 
 - **Modular Structure**: Keep shared settings in `common/` and device-specific overrides in `hostname/` directories.
