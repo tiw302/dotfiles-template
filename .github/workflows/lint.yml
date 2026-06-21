@@ -1,0 +1,22 @@
+name: lint
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  shellcheck:
+    name: shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      # checkout the repository
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      # run shellcheck on all shell scripts
+      - name: run shellcheck
+        uses: ludeeus/action-shellcheck@master
+        with:
+          ignore_paths: ""
